@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff5f7">
+<meta name="description" content="Bloom — your personal at-home workout companion.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Bloom — Your Personal Fitness Space</title>
+<style>
+:root{--bg:#fff5f7;--paper:#fff;--ink:#684452;--muted:#987d87;--pink:#c7839c;--pink2:#f8e5eb;--line:#f0dfe5;--green:#5f9278;--shadow:0 8px 28px rgba(120,70,90,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:780px;margin:auto;padding:18px 16px 38px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 20px}
+.eyebrow{font-size:10px;letter-spacing:.13em;font-weight:800;color:#a56f80}.brand{font-size:32px;font-weight:850;letter-spacing:-1.5px;margin:1px 0}.brand span{color:var(--pink)}.sub{font-size:12px;color:var(--muted)}
+.flower{width:48px;height:48px;border-radius:50%;background:var(--pink2);display:grid;place-items:center;font-size:25px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:15px}
+nav button,.pill{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:13px;padding:10px 5px;font-size:12px;font-weight:700}
+nav button.active,.primary{background:var(--pink);color:#fff;border-color:var(--pink)}
+.card{background:var(--paper);border:1px solid rgba(240,223,229,.8);border-radius:20px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+h1,h2,h3,p{margin-top:0}h1{font-size:24px;margin-bottom:6px}h2{font-size:19px;margin-bottom:8px}h3{font-size:15px;margin-bottom:5px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}.tiny{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.stat{background:#fff2f5;padding:12px;border-radius:14px}.stat strong{display:block;font-size:24px;color:#a96882}.stat span{font-size:10px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}
+.btn{border:0;border-radius:13px;padding:11px 14px;font-weight:750;background:var(--pink2);color:var(--ink)}.btn.primary{background:var(--pink);color:white}.btn.small{padding:8px 11px;font-size:12px}
+.day{display:flex;align-items:center;gap:12px;background:#fff7f9;border-radius:14px;padding:12px;margin:8px 0}.daybadge{width:43px;height:43px;border-radius:12px;background:#f9e7ed;display:grid;place-items:center;font-size:11px;font-weight:850;color:#a96882;flex-shrink:0}.daymain{flex:1}.tag{font-size:10px;border-radius:99px;padding:4px 8px;background:#f8e5eb;color:#a96882;font-weight:750}
+.progress{height:8px;background:#f5e7ec;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:var(--pink);border-radius:20px}
+.filters{display:flex;gap:6px;overflow:auto;padding:3px 0 10px}.filters button{white-space:nowrap}
+.exercise{padding:13px;border-radius:14px;background:#fff7f9;border:1px solid #f7e8ed;text-align:left;width:100%;color:var(--ink)}
+.exercise p{margin:4px 0 0}.checkrow{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.checkrow:last-child{border:0}.checkrow input{accent-color:var(--pink);width:19px;height:19px;margin-top:2px}
+input[type=text],input[type=number],input[type=date]{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fffafa;color:var(--ink)}
+footer{text-align:center;color:#b08b98;font-size:10px;padding:18px}
+.hidden{display:none!important}.back{background:none;border:0;color:#a96882;padding:0 0 10px;font-weight:750}
+@media(min-width:600px){.app{padding:26px 24px 50px}.brand{font-size:36px}.card{padding:21px}.stats{gap:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">YOUR PERSONAL FITNESS SPACE</div><div class="brand">bloom<span>.</span> ♡</div><div class="sub">A little stronger every day.</div></div><div class="flower">🌷</div></header>
+<nav id="nav">
+<button class="active" data-page="home">Home</button><button data-page="schedule">Schedule</button><button data-page="library">Library</button><button data-page="progress">Progress</button>
+</nav>
+<main id="content"></main>
+<footer>BLOOM · GROW AT YOUR OWN PACE ♡<br>Your progress is saved in this browser on this device.</footer>
+</div>
+<script>
+const plans=[
+{day:"Monday",name:"Glutes & Legs",kind:"Strength",mins:25,desc:"Build lower-body strength." ,ids:[1,2,3,4]},
+{day:"Tuesday",name:"Upper Body & Core",kind:"Strength",mins:25,desc:"Arms, shoulders and core.",ids:[5,6,7,8]},
+{day:"Wednesday",name:"Active Recovery",kind:"Recovery",mins:15,desc:"Gentle movement and mobility.",ids:[13,14]},
+{day:"Thursday",name:"Glutes & Legs",kind:"Strength",mins:25,desc:"A second lower-body session.",ids:[1,3,15,4]},
+{day:"Friday",name:"Low-Impact Cardio & Abs",kind:"Cardio",mins:25,desc:"Gentle cardio and core.",ids:[10,11,8,9]},
+{day:"Saturday",name:"Full Body Pilates",kind:"Pilates",mins:25,desc:"A gentle full-body mat session.",ids:[12,7,16,13]},
+{day:"Sunday",name:"Rest & Stretch",kind:"Recovery",mins:10,desc:"Relax, stretch and recharge.",ids:[13,14]}
+];
+const exercises=[
+{id:1,name:"Glute Bridges",cat:"Glutes & Legs",sets:"2 × 12 reps",gear:"Mat",how:"Lie on your back with knees bent and feet flat. Gently squeeze your glutes and lift your hips. Lower slowly.",tip:"Keep your ribs relaxed and avoid arching your lower back.",mod:"Lift only as high as feels comfortable."},
+{id:2,name:"Donkey Kicks",cat:"Glutes & Legs",sets:"2 × 10 each leg",gear:"Mat",how:"Start on hands and knees. Keeping your knee bent, lift one foot toward the ceiling. Lower with control and switch sides.",tip:"Keep your hips facing the floor.",mod:"Use a smaller range of motion."},
+{id:3,name:"Fire Hydrants",cat:"Glutes & Legs",sets:"2 × 10 each leg",gear:"Mat",how:"Start on all fours. Keeping your knee bent, raise one leg out to the side, then slowly lower it.",tip:"Keep your torso steady.",mod:"Raise your leg only a few inches."},
+{id:4,name:"Bodyweight Squats",cat:"Glutes & Legs",sets:"2 × 10 reps",gear:"Bodyweight",how:"Stand with feet about hip-width apart. Bend your knees and hips as if sitting in a chair. Push through your feet to stand.",tip:"Keep knees tracking in the direction of your toes.",mod:"Use a chair as a depth guide."},
+{id:5,name:"Wall Push-Ups",cat:"Upper Body",sets:"2 × 10 reps",gear:"Bodyweight",how:"Stand facing a wall with hands at shoulder height. Bend elbows to bring your chest toward the wall, then push away.",tip:"Keep your body in a straight line.",mod:"Stand closer to the wall."},
+{id:6,name:"Arm Circles",cat:"Upper Body",sets:"2 × 30 seconds",gear:"Bodyweight",how:"Stand tall with arms extended to the sides. Make small controlled circles, then reverse.",tip:"Keep shoulders relaxed.",mod:"Make smaller circles or bend your elbows."},
+{id:7,name:"Bird Dogs",cat:"Abs & Core",sets:"2 × 8 each side",gear:"Mat",how:"Start on all fours. Extend opposite arm and leg while keeping your torso steady. Return and alternate.",tip:"Move slowly without twisting your back.",mod:"Move just one arm or one leg at a time."},
+{id:8,name:"Dead Bugs",cat:"Abs & Core",sets:"2 × 8 each side",gear:"Mat",how:"Lie on your back with arms raised and knees bent. Slowly lower one arm and opposite leg, then return and switch.",tip:"Keep the movement controlled and your back comfortable.",mod:"Move only your arms or only your legs."},
+{id:9,name:"Knee Plank",cat:"Abs & Core",sets:"2 × 15–20 seconds",gear:"Mat",how:"Rest on forearms and knees. Keep your body aligned from shoulders to knees and gently brace your core.",tip:"Breathe normally.",mod:"Try 5–10 second holds."},
+{id:10,name:"Marching in Place",cat:"Cardio",sets:"3 × 1 minute",gear:"Bodyweight",how:"Stand tall and march gently, alternating your knees. Swing your arms naturally.",tip:"Start at a comfortable pace.",mod:"March seated if needed."},
+{id:11,name:"Step Touches",cat:"Cardio",sets:"3 × 1 minute",gear:"Bodyweight",how:"Step to one side and bring the other foot in. Alternate sides while gently moving your arms.",tip:"Keep movement light and rhythmic.",mod:"Take smaller steps."},
+{id:12,name:"Pilates Toe Taps",cat:"Pilates",sets:"2 × 10 each leg",gear:"Mat",how:"Lie on your back with knees bent and raised. Slowly lower one foot to tap the floor, then return and switch.",tip:"Move slowly and with control.",mod:"Keep one foot on the floor and alternate lifting."},
+{id:13,name:"Cat-Cow Stretch",cat:"Stretching",sets:"8 slow repetitions",gear:"Mat",how:"Start on all fours. Gently round your back as you exhale, then lift your chest and tailbone as you inhale.",tip:"Move with your breathing without forcing your back.",mod:"Make the movements smaller."},
+{id:14,name:"Child's Pose",cat:"Stretching",sets:"Hold 30–45 seconds",gear:"Mat",how:"Kneel and gently sit your hips toward your heels. Reach arms forward and relax into a comfortable position.",tip:"Use a cushion under your knees if needed.",mod:"Keep hips higher or rest your forehead on a pillow."},
+{id:15,name:"Side-Lying Leg Raises",cat:"Glutes & Legs",sets:"2 × 10 each side",gear:"Mat",how:"Lie on your side with legs extended. Lift your top leg slowly and lower with control.",tip:"Keep your hips stacked.",mod:"Bend your bottom knee for support."},
+{id:16,name:"Pilates Swimming",cat:"Pilates",sets:"2 × 15 seconds",gear:"Mat",how:"Lie on your stomach with arms extended. Gently lift opposite arm and leg, alternate sides with small controlled movements.",tip:"Keep your neck neutral and avoid lifting too high.",mod:"Lift just one arm or leg at a time."}
+];
+const defaultState={completed:{},logs:[],equipment:["Mat","Bodyweight"],goal:5,notes:""};
+let state=load();
+function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem("bloomState")||"{}")}}catch(e){return {...defaultState}}}
+function save(){localStorage.setItem("bloomState",JSON.stringify(state))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function todayName(){return ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()]}
+function setPage(p){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render(p)}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+function render(page="home"){
+const root=document.getElementById("content");
+if(page==="home"){
+const today=plans.find(p=>p.day===todayName())||plans[0], done=(today.ids||[]).filter(id=>state.completed[today.day+"-"+id]).length;
+root.innerHTML=`<section class="card"><div class="eyebrow">WELCOME TO YOUR FITNESS JOURNEY</div><h1>Hello, beautiful! ♡</h1><p class="muted">Your beginner-friendly plan is ready. Every little step counts.</p><div class="card" style="background:#fcebf0;box-shadow:none;margin:14px 0 0"><div class="eyebrow">TODAY'S WORKOUT · ${today.day.toUpperCase()}</div><h2>${today.name}</h2><p class="muted">${today.mins} minutes · At home · ${today.kind}</p><button class="btn primary" onclick="openDay('${today.day}')">View today's workout →</button></div><div class="stats"><div class="stat"><strong>${state.logs.length}</strong><span>Workouts logged</span></div><div class="stat"><strong>${state.logs.reduce((a,b)=>a+b.mins,0)}</strong><span>Minutes exercised</span></div><div class="stat"><strong>${Object.values(state.completed).filter(Boolean).length}</strong><span>Exercises checked</span></div></div></section><section class="card"><h2>This week's plan</h2><p class="muted">Four strength/Pilates-focused days, cardio, and two recovery days.</p>${plans.map(p=>`<div class="day" onclick="openDay('${p.day}')" role="button"><div class="daybadge">${p.day.slice(0,3).toUpperCase()}</div><div class="daymain"><strong>${p.name}</strong><div class="tiny">${p.kind} · ${p.mins} min</div></div><span class="tag">${p.kind}</span></div>`).join("")}</section>`;
+}else if(page==="schedule"){root.innerHTML=`<section class="card"><h1>Your weekly plan ♡</h1><p class="muted">Choose a day to see your exercises and check them off as you go.</p>${plans.map(p=>`<div class="day" onclick="openDay('${p.day}')"><div class="daybadge">${p.day.slice(0,3).toUpperCase()}</div><div class="daymain"><strong>${p.name}</strong><div class="tiny">${p.mins} min · ${p.desc}</div></div><span class="tag">${p.kind}</span></div>`).join("")}</section>`}
+else if(page==="library"){library(root)}
+else if(page==="progress"){progress(root)}
+}
+function openDay(day){
+const p=plans.find(x=>x.day===day),root=document.getElementById("content");
+setPage("schedule");root.innerHTML=`<section class="card"><button class="back" onclick="setPage('schedule')">← Back to schedule</button><div class="eyebrow">${p.day.toUpperCase()} · ${p.kind}</div><h1>${p.name}</h1><p class="muted">${p.mins} minutes · Beginner-friendly</p><div class="progress"><div style="width:${p.ids.filter(id=>state.completed[p.day+'-'+id]).length/p.ids.length*100}%"></div></div><p class="tiny">${p.ids.filter(id=>state.completed[p.day+'-'+id]).length} of ${p.ids.length} exercises checked</p>${p.ids.map(id=>{let e=exercises.find(x=>x.id===id),key=p.day+"-"+id;return `<label class="checkrow"><input type="checkbox" ${state.completed[key]?"checked":""} onchange="toggleExercise('${key}',this.checked)"><span><strong>${e.name}</strong><div class="tiny">${e.sets}</div><button class="btn small" style="margin-top:7px" type="button" onclick="event.preventDefault();showExercise(${id})">How to do it</button></span></label>`}).join("")}<button class="btn primary" style="width:100%;margin-top:15px" onclick="logWorkout('${p.day}')">Log workout complete</button></section>`;
+}
+function toggleExercise(key,val){state.completed[key]=val;save();let day=key.split("-")[0];openDay(day)}
+function logWorkout(day){const p=plans.find(x=>x.day===day);if(state.logs.some(x=>x.day===day&&x.date===new Date().toDateString())){alert("You've already logged this workout today. Great job showing up!");return}state.logs.push({day,date:new Date().toDateString(),mins:p.mins});save();alert("Workout logged! You showed up for yourself. ♡");setPage("progress")}
+function library(root){
+const cats=["All","Glutes & Legs","Upper Body","Abs & Core","Cardio","Pilates","Stretching"];
+let cat=window.bloomCat||"All";
+root.innerHTML=`<section class="card"><h1>Exercise library ♡</h1><p class="muted">Beginner exercises with step-by-step instructions.</p><div class="filters">${cats.map(c=>`<button class="pill ${c===cat?"active":""}" onclick="window.bloomCat='${c}';library(document.getElementById('content'))">${c}</button>`).join("")}</div><div class="stack">${exercises.filter(e=>cat==="All"||e.cat===cat).map(e=>`<button class="exercise" onclick="showExercise(${e.id})"><div class="row"><strong>${e.name}</strong><span>›</span></div><p class="tiny">${e.cat} · ${e.sets} · ${e.gear}</p></button>`).join("")}</div></section>`;
+}
+function showExercise(id){let e=exercises.find(x=>x.id===id);let root=document.getElementById("content");root.innerHTML=`<section class="card"><button class="back" onclick="setPage('library')">← Back to library</button><div class="eyebrow">${e.cat.toUpperCase()}</div><h1>${e.name}</h1><p class="muted">${e.gear} · Beginner</p><div class="card" style="background:#fcebf0;box-shadow:none"><div class="eyebrow">START HERE</div><h2>${e.sets}</h2><p class="muted">Take breaks as needed and move at a comfortable pace.</p></div><h3>How to do it</h3><p class="muted">${e.how}</p><h3>Helpful tip</h3><p class="muted">${e.tip}</p><h3>Beginner modification</h3><p class="muted">${e.mod}</p><button class="btn primary" onclick="setPage('library')">Back to exercises</button></section>`}
+function progress(root){let total=state.logs.length,mins=state.logs.reduce((a,b)=>a+b.mins,0),checks=Object.values(state.completed).filter(Boolean).length;root.innerHTML=`<section class="card"><h1>Your progress ♡</h1><p class="muted">Every workout counts. Progress is not always linear.</p><div class="stats"><div class="stat"><strong>${total}</strong><span>Workouts logged</span></div><div class="stat"><strong>${mins}</strong><span>Minutes exercised</span></div><div class="stat"><strong>${checks}</strong><span>Exercises checked</span></div></div><h2 style="margin-top:22px">Workout history</h2>${state.logs.length?state.logs.slice().reverse().map(l=>`<div class="day"><div class="daybadge">♡</div><div class="daymain"><strong>${l.day} · ${l.date}</strong><div class="tiny">${l.mins} minutes completed</div></div></div>`).join(""):'<p class="muted">Your completed workouts will appear here. Finish a workout and tap “Log workout complete” to get started.</p>'}<h2 style="margin-top:22px">Your goal</h2><p class="muted">Aim for a balanced, sustainable routine. Your weekly target is 5 workout sessions, including gentle movement days.</p><label class="tiny" for="notes">Personal fitness notes</label><textarea id="notes" rows="3" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--ink)" placeholder="Write a note to yourself...">${esc(state.notes||"")}</textarea><button class="btn primary" style="margin-top:8px" onclick="state.notes=document.getElementById('notes').value;save();alert('Your note is saved ♡')">Save note</button><div style="margin-top:18px"><button class="btn" onclick="exportData()">Export my Bloom data</button></div></section>`}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bloom-progress-backup.json";a.click();URL.revokeObjectURL(a.href)}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>

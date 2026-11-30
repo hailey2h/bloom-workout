@@ -1,0 +1,17 @@
+{
+  "name": "Bloom \u2014 Personal Workout App",
+  "short_name": "Bloom",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff5f7",
+  "theme_color": "#fff5f7",
+  "description": "Your personal at-home workout companion.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
