@@ -8,6 +8,85 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Bloom — Your Personal Fitness Space</title>
+
+/* BLOOM — soft luxury makeover */
+
+:root {
+  --bg: #fbf5f2;
+  --paper: #fffdfb;
+  --ink: #59434b;
+  --muted: #a18c91;
+  --pink: #c77f96;
+  --pink2: #f5e3e8;
+  --line: #eddee0;
+  --green: #829b88;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top left, #f8e8e9 0%, transparent 45%),
+    #fbf5f2 !important;
+  color: var(--ink);
+  letter-spacing: 0.1px;
+}
+
+header {
+  padding-top: 28px !important;
+  padding-bottom: 24px !important;
+}
+
+.brand {
+  letter-spacing: -1px;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.5px;
+}
+
+.card {
+  background: rgba(255, 253, 251, 0.94) !important;
+  border: 1px solid #f0e2e3 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 28px rgba(133, 91, 105, 0.06) !important;
+  padding: 22px !important;
+}
+
+nav button {
+  border-radius: 18px !important;
+  padding: 13px !important;
+  transition: all 0.2s ease;
+}
+
+nav button.active,
+nav button.primary {
+  background: #c77f96 !important;
+  color: white !important;
+  box-shadow: 0 5px 14px rgba(199, 127, 150, 0.2);
+}
+
+button {
+  border-radius: 16px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.stat, .day, .row {
+  border-radius: 18px !important;
+}
+
+.muted {
+  color: #a18c91 !important;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 17px !important;
+    border-radius: 21px !important;
+  }
+}
 <style>
 :root{--bg:#fff5f7;--paper:#fff;--ink:#684452;--muted:#987d87;--pink:#c7839c;--pink2:#f8e5eb;--line:#f0dfe5;--green:#5f9278;--shadow:0 8px 28px rgba(120,70,90,.08)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,Segoe UI,sans-serif}
