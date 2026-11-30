@@ -564,6 +564,28 @@ const defaultState={completed:{},logs:[],equipment:["Mat","Bodyweight"],goal:5,n
 let state=load();
 function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem("bloomState")||"{}")}}catch(e){return {...defaultState}}}
 function save(){localStorage.setItem("bloomState",JSON.stringify(state))}
+
+function updateBloomGarden() {
+  const flowers = document.querySelectorAll("#bloomGarden span");
+  const message = document.getElementById("gardenMessage");
+
+  const completed = Number(state.completedWorkouts || 0);
+  const flowerCount = Math.min(completed, flowers.length);
+
+  flowers.forEach((flower, index) => {
+    flower.style.opacity = index < flowerCount ? "1" : ".25";
+    flower.style.transform = index < flowerCount
+      ? "scale(1.2)"
+      : "scale(.75)";
+  });
+
+  if (message) {
+    message.textContent = completed === 0
+      ? "Your garden is waiting to grow. Complete a workout to help it bloom!"
+      : `You've grown ${flowerCount} of ${flowers.length} flowers. Keep blooming! 🌸`;
+  }
+}
+
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function todayName(){return ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()]}
 function setPage(p){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render(p)}
