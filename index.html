@@ -420,6 +420,82 @@ footer {
     font-size: 38px !important;
   }
 }
+
+/* BLOOM FLOWER GARDEN */
+
+.garden-card {
+  background: linear-gradient(145deg, #fffaf8, #f8e9ed);
+  border: 1px solid #f0dce2;
+  border-radius: 25px;
+  padding: 23px;
+  margin: 18px 0;
+  box-shadow: 0 8px 25px rgba(133,91,105,.07);
+  overflow: hidden;
+}
+
+.garden-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.garden-kicker {
+  color: #b17b8d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.garden-heading h2 {
+  font-size: 27px;
+  margin: 7px 0 3px;
+}
+
+.garden-heading p {
+  color: #a18c91;
+  font-size: 12px;
+}
+
+.garden-sparkle {
+  color: #c77f96;
+  font-size: 38px;
+  animation: flowerFloat 4s ease-in-out infinite;
+}
+
+.garden-flowers {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 5px;
+  padding: 18px 0 10px;
+  border-bottom: 2px solid #d9b9a8;
+}
+
+.garden-flowers span {
+  font-size: clamp(23px, 6vw, 36px);
+  display: inline-block;
+  animation: gardenGrow 2.5s ease-in-out infinite;
+}
+
+.garden-flowers span:nth-child(even) {
+  animation-delay: .5s;
+}
+
+.garden-flowers span:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+@keyframes gardenGrow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.12); }
+}
+
+.garden-message {
+  color: #92747f;
+  font-size: 12px;
+  text-align: center;
+  margin: 14px 0 0;
+}
 </style>
 </head>
 <body>
