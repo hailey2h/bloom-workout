@@ -8,11 +8,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Bloom - Your Personal Fitness Space</title>
-<style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 /* BLOOM — soft luxury makeover */
 
@@ -116,6 +114,112 @@ input[type=text],input[type=number],input[type=date]{width:100%;border:1px solid
 footer{text-align:center;color:#b08b98;font-size:10px;padding:18px}
 .hidden{display:none!important}.back{background:none;border:0;color:#a96882;padding:0 0 10px;font-weight:750}
 @media(min-width:600px){.app{padding:26px 24px 50px}.brand{font-size:36px}.card{padding:21px}.stats{gap:12px}}
+
+/* BLOOM — SOFT LUXURY THEME */
+
+:root {
+  --bg: #fff9f3;
+  --paper: #fffdfb;
+  --ink: #634957;
+  --muted: #a18a91;
+  --pink: #c78fa3;
+  --pink2: #f5e6e9;
+  --line: #eddee0;
+  --green: #829b88;
+  --shadow: 0 8px 28px rgba(116, 76, 91, 0.07);
+}
+
+body {
+  background: #fff9f3;
+  color: #634957;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: #634957;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+.card {
+  background: #fffdfb;
+  border: 1px solid #eddee0;
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(116, 76, 91, 0.07);
+  padding: 21px;
+}
+
+.day {
+  background: #faf0f1;
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.daybadge {
+  background: #f1dce3;
+  border-radius: 15px;
+}
+
+.stat {
+  background: #f8ecee;
+  border-radius: 17px;
+}
+
+.btn.primary, nav button.active {
+  background: #c78fa3;
+  border-color: #c78fa3;
+  color: white;
+}
+
+.exercise {
+  background: #fff8f6;
+  border: 1px solid #eddee0;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.flower {
+  background: #f5e6e9;
+  border: 1px solid #eddee0;
+}
+
+footer {
+  color: #ad929c;
+  letter-spacing: 1px;
+}
+
+button {
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 600px) {
+  .brand {
+    font-size: 39px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
 </style>
 </head>
 <body>
