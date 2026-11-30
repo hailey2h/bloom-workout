@@ -565,11 +565,15 @@ let state=load();
 function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem("bloomState")||"{}")}}catch(e){return {...defaultState}}}
 function save(){localStorage.setItem("bloomState",JSON.stringify(state))}
 
+
 function updateBloomGarden() {
   const flowers = document.querySelectorAll("#bloomGarden span");
   const message = document.getElementById("gardenMessage");
 
-  const completed = Number(state.completedWorkouts || 0);
+  const completed = Array.isArray(state.logs)
+    ? state.logs.length
+    : 0;
+
   const flowerCount = Math.min(completed, flowers.length);
 
   flowers.forEach((flower, index) => {
@@ -578,6 +582,14 @@ function updateBloomGarden() {
       ? "scale(1.2)"
       : "scale(.75)";
   });
+
+  if (message) {
+    message.textContent = completed === 0
+      ? "Your garden is waiting to grow. Complete a workout to help it bloom! 🌱"
+      : `You've completed ${completed} workouts and grown ${flowerCount} flowers! 🌸`;
+  }
+}
+
 
   if (message) {
     message.textContent = completed === 0
