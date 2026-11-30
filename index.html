@@ -563,7 +563,10 @@ const exercises=[
 const defaultState={completed:{},logs:[],equipment:["Mat","Bodyweight"],goal:5,notes:""};
 let state=load();
 function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem("bloomState")||"{}")}}catch(e){return {...defaultState}}}
-function save(){localStorage.setItem("bloomState",JSON.stringify(state))}
+function save(){
+  localStorage.setItem("bloomState",JSON.stringify(state));
+  updateBloomGarden();
+}
 
 
 function updateBloomGarden() {
