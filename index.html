@@ -319,6 +319,107 @@ nav button.active {
 footer {
   color: #b18c9a !important;
 }
+
+/* BLOOM — soft floral makeover */
+
+:root {
+  --bg: #fbf5f2;
+  --paper: #fffdfb;
+  --ink: #59434b;
+  --muted: #a18c91;
+  --pink: #c77f96;
+  --pink2: #f5e3e8;
+  --line: #eddee0;
+  --green: #829b88;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 8% 5%, #f6e2e8 0%, transparent 32%),
+    radial-gradient(ellipse at 95% 35%, #f8e9df 0%, transparent 28%),
+    #fbf5f2 !important;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+h1, h2, h3, .brand {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
+
+.brand {
+  font-size: 42px !important;
+  letter-spacing: 0 !important;
+}
+
+.card {
+  background: rgba(255,253,251,.94) !important;
+  border: 1px solid #f0e2e3 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 28px rgba(133,91,105,.07) !important;
+  padding: 22px !important;
+}
+
+nav button {
+  border-radius: 18px !important;
+  transition: all .2s ease;
+}
+
+nav button.active,
+nav button.primary {
+  background: #c77f96 !important;
+  color: white !important;
+  box-shadow: 0 5px 14px rgba(199,127,150,.2);
+}
+
+button {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.flower {
+  background: #f7e6eb !important;
+  box-shadow: 0 4px 15px rgba(199,127,150,.12);
+  animation: flowerFloat 4s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(4deg); }
+}
+
+.stat, .day, .exercise {
+  border-radius: 18px !important;
+}
+
+.exercise {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.exercise:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(133,91,105,.09);
+}
+
+.muted {
+  color: #a18c91 !important;
+}
+
+footer {
+  letter-spacing: 1px;
+}
+
+@media(max-width:600px) {
+  .card {
+    padding: 17px !important;
+    border-radius: 21px !important;
+  }
+  .brand {
+    font-size: 38px !important;
+  }
+}
 </style>
 </head>
 <body>
